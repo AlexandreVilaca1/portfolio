@@ -1,17 +1,23 @@
 import { GetTrailSteps } from "./application/use-cases/GetTrailSteps";
 import { StaticTrailStepRepository } from "./infrastructure/repositories/StaticTrailStepRepository";
+import { TrailView } from "./presentation/components/TrailView";
 
 async function main(): Promise<void> {
-  const repository = new StaticTrailStepRepository();
-  const getTrailSteps = new GetTrailSteps(repository);
-
-  const steps = await getTrailSteps.execute();
-  console.table(steps);
-
   const yearElement = document.getElementById("year");
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear().toString();
   }
+
+  const trailContainer = document.getElementById("trail");
+  if (!trailContainer) {
+    throw new Error('Missing element with id "trail".');
+  }
+
+  const repository = new StaticTrailStepRepository();
+  const getTrailSteps = new GetTrailSteps(repository);
+  const trailView = new TrailView(trailContainer);
+
+  trailView.render(await getTrailSteps.execute());
 }
 
 main().catch(console.error);
