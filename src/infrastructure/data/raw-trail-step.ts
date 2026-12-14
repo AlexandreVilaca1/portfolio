@@ -1,4 +1,7 @@
-import type { TrailStepCategory } from "../../domain/entities/TrailStep";
+import type {
+  RepositoryLink,
+  TrailStepCategory,
+} from "../../domain/entities/trail-step";
 
 export type YearMonth = `${number}-${number}`;
 
@@ -10,5 +13,5 @@ export interface RawTrailStep {
   end?: YearMonth;
   summary: string;
   technologies: string[];
-  repositoryUrl?: string;
+  repositoryLinks?: readonly RepositoryLink[];
 }

@@ -1,0 +1,79 @@
+.hiker {
+  position: absolute;
+  width: 40px;
+  transform: translate(-50%, calc(-100% - 4px));
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+.hiker--facing-left {
+  transform: translate(-50%, calc(-100% - 4px)) scaleX(-1);
+}
+
+.hiker__leg,
+.hiker__arm {
+  transform-box: view-box;
+}
+
+.hiker__leg {
+  transform-origin: 22px 44px;
+}
+
+.hiker__arm {
+  transform-origin: 23px 23px;
+}
+
+.hiker--walking .hiker__leg--front {
+  animation: hiker-swing-leg 0.4s ease-in-out infinite alternate;
+}
+
+.hiker--walking .hiker__leg--back {
+  animation: hiker-swing-leg 0.4s ease-in-out infinite alternate-reverse;
+}
+
+.hiker--walking .hiker__arm--front {
+  animation:
+    hiker-swing-arm 0.4s ease-in-out infinite alternate-reverse,
+    hiker-bob 0.2s ease-in-out infinite alternate;
+}
+
+.hiker--walking .hiker__arm--back {
+  animation:
+    hiker-swing-arm 0.4s ease-in-out infinite alternate,
+    hiker-bob 0.2s ease-in-out infinite alternate;
+}
+
+.hiker--walking .hiker__body,
+.hiker--walking .hiker__pack {
+  animation: hiker-bob 0.2s ease-in-out infinite alternate;
+}
+
+@keyframes hiker-swing-leg {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes hiker-swing-arm {
+  from {
+    transform: rotate(-22deg);
+  }
+  to {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes hiker-bob {
+  to {
+    translate: 0 -1.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hiker--walking * {
+    animation: none;
+  }
+}

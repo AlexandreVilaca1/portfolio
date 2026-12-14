@@ -1,6 +1,6 @@
-import { GetTrailSteps } from "./application/use-cases/GetTrailSteps";
-import { StaticTrailStepRepository } from "./infrastructure/repositories/StaticTrailStepRepository";
-import { TrailView } from "./presentation/components/TrailView";
+import { GetTrailSteps } from "./application/use-cases/get-trail-steps";
+import { StaticTrailStepRepository } from "./infrastructure/repositories/static-trail-step-repository";
+import { TrailView } from "./presentation/components/trail-view";
 
 async function main(): Promise<void> {
   const yearElement = document.getElementById("year");

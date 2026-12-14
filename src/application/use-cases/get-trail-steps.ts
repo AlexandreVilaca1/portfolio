@@ -1,5 +1,5 @@
-import type { TrailStep } from "../../domain/entities/TrailStep";
-import type { TrailStepRepository } from "../../domain/ports/TrailStepRepository";
+import type { TrailStep } from "../../domain/entities/trail-step";
+import type { TrailStepRepository } from "../../domain/ports/trail-step-repository";
 
 export class GetTrailSteps {
   private readonly repository: TrailStepRepository;

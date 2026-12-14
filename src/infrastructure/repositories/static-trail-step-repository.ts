@@ -1,7 +1,7 @@
-import { createTrailStep, type TrailStep } from "../../domain/entities/TrailStep";
-import { InvalidTrailStepError } from "../../domain/errors/InvalidTrailStepError";
-import type { TrailStepRepository } from "../../domain/ports/TrailStepRepository";
-import type { RawTrailStep, YearMonth } from "../data/RawTrailStep";
+import { createTrailStep, type TrailStep } from "../../domain/entities/trail-step";
+import { InvalidTrailStepError } from "../../domain/errors/invalid-trail-step-error";
+import type { TrailStepRepository } from "../../domain/ports/trail-step-repository";
+import type { RawTrailStep, YearMonth } from "../data/raw-trail-step";
 import { trailSteps } from "../data/trail-steps";
 
 export class StaticTrailStepRepository implements TrailStepRepository {
@@ -25,7 +25,7 @@ function toTrailStep(raw: RawTrailStep): TrailStep {
     endDate: raw.end === undefined ? undefined : parseYearMonth(raw.end, raw.id),
     summary: raw.summary,
     technologies: raw.technologies,
-    repositoryUrl: raw.repositoryUrl,
+    repositoryLinks: raw.repositoryLinks ?? [],
   });
 }
 

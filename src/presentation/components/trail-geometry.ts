@@ -7,6 +7,7 @@ export interface TrailLayout {
   readonly width: number;
   readonly height: number;
   readonly points: readonly Point[];
+  readonly cardTop: number;
   readonly walkedPath: string;
   readonly upcomingPath: string;
 }
@@ -14,9 +15,10 @@ export interface TrailLayout {
 const STEP_SPACING = 280;
 const SIDE_PADDING = 140;
 const HEIGHT = 200;
-const BASELINE = 60;
+const BASELINE = 100;
 const WAVE_AMPLITUDE = 14;
 const WAVE_FREQUENCY = 1.7;
+const CARD_TOP = BASELINE + WAVE_AMPLITUDE + 46;
 
 export function computeTrailLayout(stepCount: number, minWidth: number): TrailLayout {
   const points = Array.from({ length: stepCount }, (_, index) => ({
@@ -33,6 +35,7 @@ export function computeTrailLayout(stepCount: number, minWidth: number): TrailLa
     width,
     height: HEIGHT,
     points,
+    cardTop: CARD_TOP,
     walkedPath: smoothPath([start, ...points]),
     upcomingPath: smoothPath([lastPoint, end]),
   };

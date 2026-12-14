@@ -1,10 +1,15 @@
-import { InvalidTrailStepError } from "../errors/InvalidTrailStepError";
+import { InvalidTrailStepError } from "../errors/invalid-trail-step-error";
 
 export type TrailStepCategory =
   | "education"
   | "experience"
   | "academic-project"
   | "personal-project";
+
+export interface RepositoryLink {
+  readonly label: string;
+  readonly url: string;
+}
 
 export interface TrailStep {
   readonly id: string;
@@ -14,7 +19,7 @@ export interface TrailStep {
   readonly endDate?: Date;
   readonly summary: string;
   readonly technologies: readonly string[];
-  readonly repositoryUrl?: string;
+  readonly repositoryLinks: readonly RepositoryLink[];
 }
 
 export function createTrailStep(props: TrailStep): TrailStep {
@@ -34,11 +39,9 @@ export function createTrailStep(props: TrailStep): TrailStep {
     }
   }
 
-  if (props.repositoryUrl !== undefined && !isHttpUrl(props.repositoryUrl)) {
-    throw new InvalidTrailStepError(
-      `Step "${id}": repositoryUrl must be a valid http(s) URL.`,
-    );
-  }
+  const repositoryLinks = props.repositoryLinks.map((link) =>
+    createRepositoryLink(link, id),
+  );
 
   return Object.freeze({
     ...props,
@@ -46,7 +49,20 @@ export function createTrailStep(props: TrailStep): TrailStep {
     title,
     summary,
     technologies: Object.freeze([...props.technologies]),
+    repositoryLinks: Object.freeze(repositoryLinks),
   });
+}
+
+function createRepositoryLink(link: RepositoryLink, stepId: string): RepositoryLink {
+  const label = requireText(link.label, "repositoryLinks.label");
+
+  if (!isHttpUrl(link.url)) {
+    throw new InvalidTrailStepError(
+      `Step "${stepId}": repository link "${label}" must be a valid http(s) URL.`,
+    );
+  }
+
+  return Object.freeze({ label, url: link.url });
 }
 
 function requireText(value: string, field: string): string {
